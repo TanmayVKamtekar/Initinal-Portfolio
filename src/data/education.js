@@ -2,7 +2,7 @@ export const education = [
   {
     degree: "Master of Computer Applications",
     specialization: "MCA",
-    institute: "NA",
+    institute: "Thakur Institute of Management Studies, Career Development & Research",
     duration: "2026 - Present",
     status: "Currently Pursuing",
     cgpa: "-",
@@ -16,6 +16,7 @@ export const education = [
     status: "Completed",
     cgpa: "7.83 / 10",
     subjects: [
+      "Python Programming",
       "Data Structures",
       "DBMS",
       "Operating Systems",

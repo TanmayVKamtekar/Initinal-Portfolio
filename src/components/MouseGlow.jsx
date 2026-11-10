@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -21,29 +22,57 @@ const MouseGlow = () => {
   }, []);
 
   return (
-    <motion.div
-      animate={{
-        x: mouse.x - 175,
-        y: mouse.y - 175,
-      }}
-      transition={{
-        type: "tween",
-        ease: "linear",
-        duration: 0.15,
-      }}
-      className="
-        pointer-events-none
-        fixed
-        top-0
-        left-0
-        w-[350px]
-        h-[350px]
-        rounded-full
-        bg-cyan-400/20
-        blur-[90px]
-        z-10
-      "
-    />
+    <>
+      {/* Forest green cursor glow */}
+      <motion.div
+        animate={{
+          x: mouse.x - 175,
+          y: mouse.y - 175,
+        }}
+        transition={{
+          type: "tween",
+          ease: "linear",
+          duration: 0.15,
+        }}
+        className="
+          pointer-events-none
+          fixed
+          left-0
+          top-0
+          z-10
+          h-[350px]
+          w-[350px]
+          rounded-full
+          bg-[#78947B]/15
+          blur-[100px]
+        "
+      />
+
+      {/* Subtle bronze accent */}
+      <motion.div
+        animate={{
+          x: mouse.x - 90,
+          y: mouse.y - 90,
+        }}
+        transition={{
+          type: "tween",
+          ease: "linear",
+          duration: 0.2,
+        }}
+        className="
+          pointer-events-none
+          fixed
+          left-0
+          top-0
+          z-10
+          h-[180px]
+          w-[180px]
+          rounded-full
+          bg-[#C18A62]/[0.07]
+          blur-[90px]
+        "
+      />
+    </>
   );
 };
 

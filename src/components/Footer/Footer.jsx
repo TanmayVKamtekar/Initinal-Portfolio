@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import {
   FaGithub,
@@ -15,12 +16,11 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[#08090d]">
+    <footer className="relative overflow-hidden border-t border-[#26332D]/10 bg-[#F7F6F2]">
       {/* Subtle background accents */}
+      <div className="pointer-events-none absolute left-1/4 top-0 h-64 w-64 rounded-full bg-[#78947B]/10 blur-[110px]" />
 
-      <div className="pointer-events-none absolute left-1/4 top-0 h-64 w-64 rounded-full bg-violet-500/[0.025] blur-[110px]" />
-
-      <div className="pointer-events-none absolute right-1/4 bottom-0 h-64 w-64 rounded-full bg-cyan-400/[0.02] blur-[110px]" />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-[#C18A62]/10 blur-[110px]" />
 
       <div className="relative mx-auto max-w-6xl px-6 py-12 lg:px-8">
         <motion.div
@@ -30,51 +30,37 @@ const Footer = () => {
           transition={{ duration: 0.5 }}
         >
           {/* Top row */}
-
           <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             {/* Brand */}
-
             <div className="flex items-center gap-4">
               <button
                 type="button"
                 onClick={scrollTop}
                 aria-label="Back to top"
                 className="
-                  flex
-                  h-10
-                  w-10
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-xl
-                  bg-gradient-to-br
-                  from-violet-500
-                  to-cyan-400
-                  text-xs
-                  font-black
-                  text-white
-                  transition-all
-                  duration-300
+                  flex h-10 w-10 shrink-0 items-center justify-center
+                  rounded-xl bg-gradient-to-br from-[#244B3D] to-[#527765]
+                  text-xs font-black text-white
+                  shadow-sm transition-all duration-300
                   hover:-translate-y-1
-                  hover:shadow-[0_0_20px_rgba(139,92,246,0.25)]
+                  hover:shadow-[0_8px_20px_rgba(36,75,61,0.2)]
                 "
               >
                 TK
               </button>
 
               <div>
-                <p className="text-sm font-semibold text-white">
+                <p className="text-sm font-semibold text-[#26332D]">
                   Tanmay Kamtekar
                 </p>
 
-                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-600">
+                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#818980]">
                   Full Stack Developer
                 </p>
               </div>
             </div>
 
             {/* Social links */}
-
             <div className="flex items-center gap-2">
               <a
                 href="https://github.com/TanmayVKamtekar"
@@ -82,21 +68,11 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 className="
-                  flex
-                  h-10
-                  w-10
-                  items-center
-                  justify-center
-                  rounded-xl
-                  border
-                  border-white/[0.08]
-                  bg-white/[0.025]
-                  text-slate-500
-                  transition-all
-                  duration-300
-                  hover:border-violet-400/30
-                  hover:bg-violet-500/[0.08]
-                  hover:text-white
+                  flex h-10 w-10 items-center justify-center rounded-xl
+                  border border-[#26332D]/10 bg-white
+                  text-[#59645D] transition-all duration-300
+                  hover:-translate-y-1 hover:border-[#244B3D]/30
+                  hover:bg-[#EAECE5] hover:text-[#244B3D]
                 "
               >
                 <FaGithub />
@@ -108,21 +84,11 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 className="
-                  flex
-                  h-10
-                  w-10
-                  items-center
-                  justify-center
-                  rounded-xl
-                  border
-                  border-white/[0.08]
-                  bg-white/[0.025]
-                  text-slate-500
-                  transition-all
-                  duration-300
-                  hover:border-cyan-400/30
-                  hover:bg-cyan-400/[0.08]
-                  hover:text-white
+                  flex h-10 w-10 items-center justify-center rounded-xl
+                  border border-[#26332D]/10 bg-white
+                  text-[#59645D] transition-all duration-300
+                  hover:-translate-y-1 hover:border-[#244B3D]/30
+                  hover:bg-[#EAECE5] hover:text-[#244B3D]
                 "
               >
                 <FaLinkedin />
@@ -132,21 +98,11 @@ const Footer = () => {
                 href="mailto:tkworkspace12@gmail.com"
                 aria-label="Email"
                 className="
-                  flex
-                  h-10
-                  w-10
-                  items-center
-                  justify-center
-                  rounded-xl
-                  border
-                  border-white/[0.08]
-                  bg-white/[0.025]
-                  text-slate-500
-                  transition-all
-                  duration-300
-                  hover:border-violet-400/30
-                  hover:bg-violet-500/[0.08]
-                  hover:text-white
+                  flex h-10 w-10 items-center justify-center rounded-xl
+                  border border-[#26332D]/10 bg-white
+                  text-[#59645D] transition-all duration-300
+                  hover:-translate-y-1 hover:border-[#C18A62]/40
+                  hover:bg-[#C18A62]/10 hover:text-[#A66E49]
                 "
               >
                 <FaEnvelope />
@@ -155,48 +111,41 @@ const Footer = () => {
           </div>
 
           {/* Bottom row */}
-
-          <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-slate-600">
+          <div className="mt-10 flex flex-col gap-3 border-t border-[#26332D]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-[#818980]">
               © {new Date().getFullYear()} Tanmay Kamtekar. All rights
               reserved.
             </p>
 
-            <p className="text-xs text-slate-700">
-              Built with React · Tailwind CSS · Framer Motion
+            <p className="text-xs text-[#818980]">
+              Built with{" "}
+              <span className="font-medium text-[#244B3D]">React</span>
+              {" · "}
+              <span className="font-medium text-[#244B3D]">Tailwind CSS</span>
+              {" · "}
+              <span className="font-medium text-[#244B3D]">Framer Motion</span>
             </p>
           </div>
         </motion.div>
       </div>
 
       {/* Back to top */}
-
       <button
+        type="button"
         onClick={scrollTop}
         aria-label="Back to top"
         className="
-          fixed
-          bottom-6
-          right-6
-          z-40
-          flex
-          h-11
-          w-11
-          items-center
-          justify-center
-          rounded-xl
-          border
-          border-white/[0.08]
-          bg-[#11141b]/90
-          text-slate-400
-          shadow-xl
-          backdrop-blur-xl
-          transition-all
-          duration-300
+          fixed bottom-6 right-6 z-40
+          flex h-11 w-11 items-center justify-center
+          rounded-xl border border-[#26332D]/10
+          bg-white/90 text-[#244B3D]
+          shadow-lg backdrop-blur-xl
+          transition-all duration-300
           hover:-translate-y-1
-          hover:border-violet-400/30
-          hover:bg-violet-500/10
+          hover:border-[#244B3D]/30
+          hover:bg-[#244B3D]
           hover:text-white
+          hover:shadow-[0_8px_20px_rgba(36,75,61,0.2)]
         "
       >
         <FaArrowUp className="text-sm" />

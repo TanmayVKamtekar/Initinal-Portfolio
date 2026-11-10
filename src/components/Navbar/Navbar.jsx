@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-scroll";
 import { motion, AnimatePresence } from "framer-motion";
@@ -22,7 +23,8 @@ const Navbar = () => {
       setScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -32,6 +34,27 @@ const Navbar = () => {
   const closeMenu = () => {
     setMenuOpen(false);
   };
+
+  // Shared smooth-scroll configuration
+  const scrollSettings = {
+    smooth: "easeInOutQuart",
+    duration: 1000,
+    offset: -85,
+  };
+
+  const navLinkClass = `
+    cursor-pointer
+    rounded-lg
+    px-3
+    py-2
+    text-sm
+    font-medium
+    text-[#59645D]
+    transition-all
+    duration-200
+    hover:bg-[#EAECE5]
+    hover:text-[#244B3D]
+  `;
 
   return (
     <motion.nav
@@ -47,111 +70,74 @@ const Navbar = () => {
           transition-all duration-300 sm:px-5
           ${
             scrolled
-              ? "border-white/10 bg-[#0d0f14]/90 shadow-[0_12px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl"
-              : "border-white/[0.06] bg-[#0d0f14]/60 backdrop-blur-md"
+              ? "border-[#26332D]/10 bg-white/95 shadow-[0_12px_40px_rgba(38,51,45,0.10)] backdrop-blur-xl"
+              : "border-[#26332D]/[0.07] bg-white/80 shadow-sm backdrop-blur-md"
           }
         `}
       >
-        {/* Logo / Home */}
-
+        {/* LOGO / HOME */}
         <Link
           to="home"
-          smooth
-          duration={600}
-          offset={-80}
+          {...scrollSettings}
           onClick={closeMenu}
           className="cursor-pointer"
         >
           <div className="flex items-center gap-3">
             <motion.div
-              whileHover={{
-                scale: 1.05,
-                rotate: 4,
-              }}
+              whileHover={{ scale: 1.05, rotate: 4 }}
               transition={{ duration: 0.2 }}
               className="
-                flex
-                h-9
-                w-9
-                items-center
-                justify-center
+                flex h-9 w-9 items-center justify-center
                 rounded-xl
-                bg-gradient-to-br
-                from-violet-500
-                to-cyan-400
-                text-xs
-                font-black
-                text-white
-                shadow-[0_0_20px_rgba(139,92,246,0.15)]
+                bg-gradient-to-br from-[#244B3D] to-[#78947B]
+                text-xs font-black text-white
+                shadow-[0_4px_15px_rgba(36,75,61,0.20)]
               "
             >
               TK
             </motion.div>
 
             <div className="hidden sm:block">
-              <p className="text-sm font-semibold tracking-tight text-white">
+              <p className="text-sm font-bold tracking-tight text-[#26332D]">
                 Tanmay Kamtekar
               </p>
-
-              <p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">
+              <p className="text-[10px] uppercase tracking-[0.18em] text-[#818980]">
                 Full Stack Web Developer
               </p>
             </div>
           </div>
         </Link>
 
-        {/* ================= DESKTOP ================= */}
-
+        {/* DESKTOP NAVIGATION */}
         <div className="hidden items-center gap-1 md:flex">
           {links.map((item) => (
             <Link
               key={item.target}
               to={item.target}
+              {...scrollSettings}
               spy
-              smooth
-              duration={600}
-              offset={-85}
-              activeClass="!bg-white/[0.07] !text-white"
-              className="
-                cursor-pointer
-                rounded-lg
-                px-3
-                py-2
-                text-sm
-                font-medium
-                text-slate-400
-                transition-all
-                duration-200
-                hover:bg-white/[0.04]
-                hover:text-white
-              "
+              activeClass="!bg-[#EAECE5] !text-[#244B3D] !font-semibold"
+              className={navLinkClass}
             >
               {item.label}
             </Link>
           ))}
 
           {/* Resume */}
-
           <a
             href="/TanmayKamtekarresume.pdf"
             download="Tanmay_Kamtekar_Resume.pdf"
             className="
-              ml-2
-              inline-flex
-              items-center
-              gap-1.5
-              rounded-lg
-              bg-white
-              px-4
-              py-2
-              text-sm
-              font-semibold
-              text-slate-950
-              transition-all
-              duration-200
+              ml-2 inline-flex items-center gap-1.5
+              rounded-lg bg-[#244B3D]
+              px-4 py-2
+              text-sm font-semibold text-white
+              shadow-sm
+              transition-all duration-200
               hover:-translate-y-0.5
-              hover:bg-slate-100
-              hover:shadow-[0_8px_20px_rgba(255,255,255,0.08)]
+              hover:bg-[#193B30]
+              hover:shadow-[0_8px_20px_rgba(36,75,61,0.18)]
+              active:scale-95
             "
           >
             Resume
@@ -159,26 +145,20 @@ const Navbar = () => {
           </a>
         </div>
 
-        {/* ================= MOBILE BUTTON ================= */}
-
+        {/* MOBILE BUTTON */}
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label="Toggle navigation"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           className="
-            flex
-            h-10
-            w-10
-            items-center
-            justify-center
-            rounded-xl
-            border
-            border-white/10
-            bg-white/[0.04]
-            text-xl
-            text-white
-            transition
-            hover:bg-white/[0.08]
+            flex h-10 w-10 items-center justify-center
+            rounded-xl border border-[#26332D]/10
+            bg-[#F7F6F2]
+            text-xl text-[#244B3D]
+            transition-all
+            hover:bg-[#EAECE5]
             md:hidden
           "
         >
@@ -186,89 +166,59 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* ================= MOBILE MENU ================= */}
-
+      {/* MOBILE MENU */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{
-              opacity: 0,
-              y: -8,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              y: -8,
-            }}
+            id="mobile-navigation"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
             className="
-              mx-auto
-              mt-2
-              max-w-6xl
-              overflow-hidden
+              mx-auto mt-2 max-w-6xl overflow-hidden
               rounded-2xl
-              border
-              border-white/10
-              bg-[#0d0f14]/95
-              shadow-[0_20px_50px_rgba(0,0,0,0.35)]
+              border border-[#26332D]/10
+              bg-white/95
+              shadow-[0_20px_50px_rgba(38,51,45,0.12)]
               backdrop-blur-xl
               md:hidden
             "
           >
             <div className="p-2">
-
               {/* Home */}
-
               <Link
                 to="home"
-                smooth
-                duration={600}
-                offset={-80}
+                {...scrollSettings}
                 onClick={closeMenu}
                 className="
-                  block
-                  cursor-pointer
-                  rounded-xl
-                  px-4
-                  py-3
-                  text-sm
-                  font-medium
-                  text-slate-300
+                  block cursor-pointer rounded-xl
+                  px-4 py-3
+                  text-sm font-medium text-[#59645D]
                   transition
-                  hover:bg-white/[0.05]
-                  hover:text-white
+                  hover:bg-[#EAECE5]
+                  hover:text-[#244B3D]
                 "
               >
                 Home
               </Link>
 
-              {/* Requested order */}
-
+              {/* Navigation Links */}
               {links.map((item) => (
                 <Link
                   key={item.target}
                   to={item.target}
+                  {...scrollSettings}
                   spy
-                  smooth
-                  duration={600}
-                  offset={-80}
-                  activeClass="!bg-violet-500/10 !text-violet-300"
+                  activeClass="!bg-[#EAECE5] !text-[#244B3D] !font-semibold"
                   onClick={closeMenu}
                   className="
-                    block
-                    cursor-pointer
-                    rounded-xl
-                    px-4
-                    py-3
-                    text-sm
-                    font-medium
-                    text-slate-400
+                    block cursor-pointer rounded-xl
+                    px-4 py-3
+                    text-sm font-medium text-[#59645D]
                     transition
-                    hover:bg-white/[0.05]
-                    hover:text-white
+                    hover:bg-[#EAECE5]
+                    hover:text-[#244B3D]
                   "
                 >
                   {item.label}
@@ -276,26 +226,18 @@ const Navbar = () => {
               ))}
 
               {/* Mobile Resume */}
-
               <a
                 href="/TanmayKamtekarresume.pdf"
                 download="Tanmay_Kamtekar_Resume.pdf"
                 onClick={closeMenu}
                 className="
-                  mt-2
-                  flex
-                  items-center
-                  justify-center
-                  gap-2
-                  rounded-xl
-                  bg-gradient-to-r
-                  from-violet-500
-                  to-cyan-400
-                  px-4
-                  py-3
-                  text-sm
-                  font-semibold
-                  text-white
+                  mt-2 flex items-center justify-center gap-2
+                  rounded-xl bg-[#244B3D]
+                  px-4 py-3
+                  text-sm font-semibold text-white
+                  transition-all
+                  hover:bg-[#193B30]
+                  active:scale-[0.98]
                 "
               >
                 Download Resume

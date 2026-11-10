@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import {
   FaReact,
@@ -76,11 +77,12 @@ const TechStack = () => {
   return (
     <section
       id="tech-stack"
-      className="relative overflow-hidden bg-[#08090d] py-24 sm:py-28"
+      className="relative overflow-hidden bg-[#F7F6F2] py-24 sm:py-28"
     >
       {/* Background accents */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-violet-500/[0.05] blur-[130px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-cyan-400/[0.04] blur-[130px]" />
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#78947B]/10 blur-[130px]" />
+
+      <div className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-[#C18A62]/10 blur-[130px]" />
 
       <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
         {/* Header */}
@@ -92,18 +94,18 @@ const TechStack = () => {
           className="max-w-3xl"
         >
           <div className="mb-4 flex items-center gap-3">
-            <span className="h-px w-10 bg-gradient-to-r from-violet-400 to-cyan-400" />
+            <span className="h-px w-10 bg-gradient-to-r from-[#244B3D] to-[#C18A62]" />
 
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-violet-300">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#527765]">
               Technologies
             </span>
           </div>
 
-          <h2 className="text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
+          <h2 className="text-4xl font-bold tracking-[-0.03em] text-[#26332D] sm:text-5xl">
             Technologies I work with.
           </h2>
 
-          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-7 text-[#59645D] sm:text-lg">
             A focused set of tools I use to build full-stack applications,
             responsive interfaces, real-time features and production-ready
             web experiences.
@@ -111,7 +113,7 @@ const TechStack = () => {
         </motion.div>
 
         {/* Technology rows */}
-        <div className="mt-14 divide-y divide-white/[0.07] border-y border-white/[0.07]">
+        <div className="mt-14 divide-y divide-[#26332D]/10 border-y border-[#26332D]/10">
           {categories.map((category, index) => (
             <motion.div
               key={category.number}
@@ -125,17 +127,17 @@ const TechStack = () => {
               className="grid gap-7 py-9 lg:grid-cols-[110px_200px_1fr] lg:items-start"
             >
               {/* Number */}
-              <span className="text-xs font-semibold tracking-[0.22em] text-slate-600">
+              <span className="text-xs font-semibold tracking-[0.22em] text-[#A1A99F]">
                 {category.number}
               </span>
 
               {/* Category */}
               <div>
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className="text-lg font-semibold text-[#26332D]">
                   {category.title}
                 </h3>
 
-                <p className="mt-2 text-sm leading-6 text-slate-500">
+                <p className="mt-2 text-sm leading-6 text-[#818980]">
                   {category.description}
                 </p>
               </div>
@@ -151,27 +153,18 @@ const TechStack = () => {
                       whileHover={{ y: -3 }}
                       transition={{ duration: 0.2 }}
                       className="
-                        group
-                        inline-flex
-                        items-center
-                        gap-2.5
-                        rounded-lg
-                        border
-                        border-white/[0.08]
-                        bg-white/[0.025]
-                        px-3.5
-                        py-2.5
-                        text-sm
-                        font-medium
-                        text-slate-300
-                        transition-all
-                        duration-300
-                        hover:border-violet-400/30
-                        hover:bg-violet-500/[0.06]
-                        hover:text-white
+                        group inline-flex items-center gap-2.5
+                        rounded-lg border border-[#26332D]/10
+                        bg-white px-3.5 py-2.5
+                        text-sm font-medium text-[#59645D]
+                        shadow-sm
+                        transition-all duration-300
+                        hover:border-[#244B3D]/25
+                        hover:bg-[#EAECE5]
+                        hover:text-[#244B3D]
                       "
                     >
-                      <Icon className="text-base text-slate-500 transition-colors duration-300 group-hover:text-violet-300" />
+                      <Icon className="text-base text-[#818980] transition-colors duration-300 group-hover:text-[#244B3D]" />
 
                       <span>{skill.name}</span>
                     </motion.div>
@@ -188,10 +181,16 @@ const TechStack = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.5 }}
-          className="mt-6 flex items-center gap-2 text-sm text-slate-600"
+          className="mt-8 flex items-center gap-3 text-sm text-[#818980]"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
-          Continuously learning and expanding my stack.
+          <span className="h-2 w-2 rounded-full bg-[#527765]" />
+
+          <p>
+            Continuously learning and expanding my{" "}
+            <span className="font-medium text-[#244B3D]">tech stack.</span>
+          </p>
+
+          <span className="text-[#C18A62]">✦</span>
         </motion.div>
       </div>
     </section>

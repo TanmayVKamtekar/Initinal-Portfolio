@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import {
   FaGraduationCap,
@@ -10,16 +11,17 @@ const Education = () => {
   return (
     <section
       id="education"
-      className="relative overflow-hidden bg-[#0d0f14] py-24 sm:py-28"
+      className="relative overflow-hidden bg-[#F7F6F2] py-24 sm:py-28"
     >
-      {/* Background accents */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-violet-500/[0.045] blur-[130px]" />
+      {/* Background Accents */}
 
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-cyan-400/[0.035] blur-[130px]" />
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#78947B]/[0.10] blur-[130px]" />
+
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#C18A62]/[0.08] blur-[130px]" />
 
       <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
 
-        {/* Header */}
+        {/* ================= HEADER ================= */}
 
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -29,18 +31,18 @@ const Education = () => {
           className="max-w-3xl"
         >
           <div className="mb-4 flex items-center gap-3">
-            <span className="h-px w-10 bg-gradient-to-r from-violet-400 to-cyan-400" />
+            <span className="h-px w-10 bg-gradient-to-r from-[#244B3D] to-[#C18A62]" />
 
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-violet-300">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#527765]">
               Education
             </span>
           </div>
 
-          <h2 className="text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
+          <h2 className="text-4xl font-bold tracking-[-0.03em] text-[#26332D] sm:text-5xl">
             Academic background.
           </h2>
 
-          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-7 text-[#59645D] sm:text-lg">
             My academic journey has given me a foundation in computer science,
             software development, problem solving, and technology.
           </p>
@@ -50,7 +52,7 @@ const Education = () => {
 
         <div className="mt-14">
 
-          {/* Primary education */}
+          {/* Primary Education */}
 
           {education.slice(0, 2).map((item, index) => (
             <motion.article
@@ -65,14 +67,15 @@ const Education = () => {
               className="
                 mb-5
                 rounded-3xl
-                border
-                border-white/[0.08]
-                bg-white/[0.025]
+                border border-[#26332D]/[0.08]
+                bg-white
                 p-6
-                backdrop-blur-sm
+                shadow-sm
                 transition-all
                 duration-300
-                hover:border-violet-400/20
+                hover:-translate-y-1
+                hover:border-[#244B3D]/20
+                hover:shadow-[0_15px_40px_rgba(38,51,45,0.08)]
                 sm:p-8
               "
             >
@@ -81,37 +84,37 @@ const Education = () => {
                 {/* Icon */}
 
                 <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-violet-300">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#244B3D]/10 bg-[#EAECE5] text-[#244B3D]">
                     <FaGraduationCap className="text-lg" />
                   </div>
                 </div>
 
-                {/* Main content */}
+                {/* Main Content */}
 
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
+                    <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#527765]">
                       {item.status === "Currently Pursuing"
                         ? "Current"
                         : "Completed"}
                     </span>
 
-                    <span className="h-1 w-1 rounded-full bg-slate-700" />
+                    <span className="h-1 w-1 rounded-full bg-[#C18A62]" />
 
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs font-medium text-[#818980]">
                       {item.duration}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  <h3 className="mt-3 text-2xl font-bold tracking-tight text-[#26332D] sm:text-3xl">
                     {item.degree}
                   </h3>
 
-                  <p className="mt-1 text-base font-medium text-slate-300">
+                  <p className="mt-1 text-base font-semibold text-[#527765]">
                     {item.specialization}
                   </p>
 
-                  <p className="mt-3 text-sm text-slate-500">
+                  <p className="mt-3 text-sm text-[#818980]">
                     {item.institute || "Institution details to be updated"}
                   </p>
 
@@ -119,11 +122,11 @@ const Education = () => {
 
                   {item.cgpa !== "-" && item.cgpa && (
                     <div className="mt-6">
-                      <span className="text-xs uppercase tracking-[0.18em] text-slate-600">
+                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#818980]">
                         Academic Score
                       </span>
 
-                      <p className="mt-1 text-lg font-semibold text-white">
+                      <p className="mt-1 text-lg font-bold text-[#244B3D]">
                         {item.cgpa}
                       </p>
                     </div>
@@ -141,13 +144,14 @@ const Education = () => {
                             key={subject}
                             className="
                               rounded-lg
-                              border
-                              border-white/[0.07]
-                              bg-white/[0.025]
-                              px-3
-                              py-1.5
-                              text-xs
-                              text-slate-400
+                              border border-[#244B3D]/10
+                              bg-[#EAECE5]
+                              px-3 py-1.5
+                              text-xs font-medium
+                              text-[#527765]
+                              transition-colors
+                              hover:bg-[#244B3D]
+                              hover:text-white
                             "
                           >
                             {subject}
@@ -160,8 +164,8 @@ const Education = () => {
                 {/* Date */}
 
                 <div className="hidden lg:block">
-                  <div className="flex items-center gap-2 text-xs text-slate-600">
-                    <FaCalendarAlt />
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#818980]">
+                    <FaCalendarAlt className="text-[#C18A62]" />
                     {item.duration}
                   </div>
                 </div>
@@ -179,11 +183,11 @@ const Education = () => {
             className="mt-10"
           >
             <div className="mb-6 flex items-center gap-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#818980]">
                 Earlier Education
               </span>
 
-              <span className="h-px flex-1 bg-white/[0.06]" />
+              <span className="h-px flex-1 bg-[#26332D]/10" />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -199,33 +203,38 @@ const Education = () => {
                   }}
                   className="
                     rounded-2xl
-                    border
-                    border-white/[0.07]
-                    bg-white/[0.02]
+                    border border-[#26332D]/[0.08]
+                    bg-white
                     p-5
+                    shadow-sm
+                    transition-all
+                    duration-300
+                    hover:-translate-y-1
+                    hover:border-[#244B3D]/20
+                    hover:shadow-[0_12px_30px_rgba(38,51,45,0.07)]
                   "
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-xs text-slate-600">
+                      <p className="text-xs font-medium text-[#818980]">
                         {item.duration}
                       </p>
 
-                      <h3 className="mt-2 text-base font-semibold text-white">
+                      <h3 className="mt-2 text-base font-bold text-[#26332D]">
                         {item.degree}
                       </h3>
 
-                      <p className="mt-1 text-sm text-slate-500">
+                      <p className="mt-1 text-sm font-medium text-[#527765]">
                         {item.specialization}
                       </p>
 
-                      <p className="mt-2 text-xs text-slate-600">
+                      <p className="mt-2 text-xs text-[#818980]">
                         {item.institute}
                       </p>
                     </div>
 
                     {item.cgpa !== "-" && item.cgpa && (
-                      <span className="shrink-0 rounded-lg border border-white/[0.07] bg-white/[0.025] px-2.5 py-1.5 text-xs font-medium text-slate-400">
+                      <span className="shrink-0 rounded-lg border border-[#244B3D]/10 bg-[#EAECE5] px-2.5 py-1.5 text-xs font-semibold text-[#244B3D]">
                         {item.cgpa}
                       </span>
                     )}

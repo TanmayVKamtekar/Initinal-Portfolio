@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import {
   FaGithub,
@@ -13,38 +14,34 @@ const FeaturedProject = ({ project }) => {
       viewport={{ once: true, margin: "-70px" }}
       transition={{ duration: 0.7 }}
       className="
-        group
-        overflow-hidden
-        rounded-3xl
-        border
-        border-white/[0.08]
-        bg-white/[0.025]
-        backdrop-blur-sm
+        group overflow-hidden rounded-3xl
+        border border-[#26332D]/10
+        bg-white
+        shadow-[0_15px_45px_rgba(38,51,45,0.05)]
+        transition-shadow duration-300
+        hover:shadow-[0_20px_55px_rgba(38,51,45,0.09)]
       "
     >
       {/* Top label */}
-      <div className="flex items-center justify-between border-b border-white/[0.07] px-6 py-4 sm:px-8">
-        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-300">
+      <div className="flex items-center justify-between border-b border-[#26332D]/10 px-6 py-4 sm:px-8">
+        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#244B3D]">
           01 / Featured Project
         </span>
 
-        <span className="hidden text-xs text-slate-600 sm:block">
+        <span className="hidden text-xs font-medium text-[#818980] sm:block">
           Full-Stack Application
         </span>
       </div>
 
       {/* Project image */}
-      <div className="overflow-hidden bg-[#08090d] p-4 sm:p-6 lg:p-8">
-        <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-black">
+      <div className="overflow-hidden bg-[#F0EFE9] p-4 sm:p-6 lg:p-8">
+        <div className="overflow-hidden rounded-2xl border border-[#26332D]/10 bg-white">
           <motion.img
             src={project.image}
             alt={`${project.title} project screenshot`}
             className="
-              block
-              w-full
-              object-cover
-              transition-transform
-              duration-700
+              block w-full object-cover
+              transition-transform duration-700
               group-hover:scale-[1.015]
             "
           />
@@ -53,20 +50,18 @@ const FeaturedProject = ({ project }) => {
 
       {/* Content */}
       <div className="p-6 sm:p-8 lg:p-10">
-
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          
-          {/* Left */}
+          {/* Left — project details */}
           <div>
-            <p className="text-sm font-medium text-violet-300">
+            <p className="text-sm font-semibold text-[#527765]">
               {project.subtitle}
             </p>
 
-            <h3 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h3 className="mt-2 text-3xl font-bold tracking-tight text-[#26332D] sm:text-4xl">
               {project.title}
             </h3>
 
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#59645D] sm:text-base">
               {project.description}
             </p>
 
@@ -76,15 +71,12 @@ const FeaturedProject = ({ project }) => {
                 <span
                   key={tech}
                   className="
-                    rounded-lg
-                    border
-                    border-white/[0.08]
-                    bg-white/[0.025]
-                    px-3
-                    py-2
-                    text-xs
-                    font-medium
-                    text-slate-300
+                    rounded-lg border border-[#244B3D]/10
+                    bg-[#EAECE5] px-3 py-2
+                    text-xs font-medium text-[#244B3D]
+                    transition-colors duration-200
+                    hover:border-[#244B3D]/25
+                    hover:bg-[#DDE4DA]
                   "
                 >
                   {tech}
@@ -100,22 +92,12 @@ const FeaturedProject = ({ project }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="
-                    inline-flex
-                    items-center
-                    gap-2
-                    rounded-xl
-                    bg-gradient-to-r
-                    from-violet-500
-                    to-cyan-400
-                    px-5
-                    py-3
-                    text-sm
-                    font-semibold
-                    text-white
-                    transition-all
-                    duration-300
-                    hover:-translate-y-1
-                    hover:shadow-[0_10px_30px_rgba(139,92,246,0.25)]
+                    inline-flex items-center gap-2
+                    rounded-xl bg-[#244B3D] px-5 py-3
+                    text-sm font-semibold text-white
+                    transition-all duration-300
+                    hover:-translate-y-1 hover:bg-[#193B30]
+                    hover:shadow-[0_10px_25px_rgba(36,75,61,0.2)]
                   "
                 >
                   <FaExternalLinkAlt className="text-xs" />
@@ -129,23 +111,14 @@ const FeaturedProject = ({ project }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="
-                    inline-flex
-                    items-center
-                    gap-2
-                    rounded-xl
-                    border
-                    border-white/[0.1]
-                    bg-white/[0.03]
-                    px-5
-                    py-3
-                    text-sm
-                    font-semibold
-                    text-white
-                    transition-all
-                    duration-300
+                    inline-flex items-center gap-2
+                    rounded-xl border border-[#26332D]/15
+                    bg-white px-5 py-3
+                    text-sm font-semibold text-[#244B3D]
+                    transition-all duration-300
                     hover:-translate-y-1
-                    hover:border-violet-400/30
-                    hover:bg-white/[0.06]
+                    hover:border-[#244B3D]/30
+                    hover:bg-[#EAECE5]
                   "
                 >
                   <FaGithub className="text-sm" />
@@ -155,27 +128,30 @@ const FeaturedProject = ({ project }) => {
             </div>
           </div>
 
-          {/* Right — features */}
+          {/* Right — key features */}
           <div>
             <div className="mb-4 flex items-center gap-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#818980]">
                 Key Features
               </span>
 
-              <span className="h-px flex-1 bg-white/[0.06]" />
+              <span className="h-px flex-1 bg-[#26332D]/10" />
             </div>
 
             <div className="space-y-3">
               {project.features.map((feature) => (
                 <div
                   key={feature}
-                  className="flex items-start gap-3 text-sm text-slate-400"
+                  className="flex items-start gap-3 text-sm leading-6 text-[#59645D]"
                 >
-                  <FaCheckCircle className="mt-1 shrink-0 text-violet-400" />
+                  <FaCheckCircle className="mt-1 shrink-0 text-[#527765]" />
                   <span>{feature}</span>
                 </div>
               ))}
             </div>
+
+            {/* Decorative accent */}
+            <div className="mt-8 h-1 w-16 rounded-full bg-gradient-to-r from-[#244B3D] to-[#C18A62]" />
           </div>
         </div>
       </div>

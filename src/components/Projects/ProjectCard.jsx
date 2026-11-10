@@ -1,9 +1,6 @@
+
 import { motion } from "framer-motion";
-import {
-  FaGithub,
-  FaExternalLinkAlt,
-} from "react-icons/fa";
-import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { FaGithub } from "react-icons/fa";
 
 const ProjectCard = ({ project, index = 0 }) => {
   const isClientProject = project.title === "Printed Sports Balls";
@@ -20,67 +17,54 @@ const ProjectCard = ({ project, index = 0 }) => {
       }}
       whileHover={{ y: -5 }}
       className="
-        group
-        relative
-        overflow-hidden
-        rounded-3xl
-        border
-        border-white/[0.08]
-        bg-white/[0.025]
-        p-6
-        backdrop-blur-sm
-        transition-all
-        duration-300
-        hover:border-violet-400/25
-        hover:bg-white/[0.035]
+        group relative overflow-hidden rounded-3xl
+        border border-[#26332D]/10
+        bg-white p-6
+        shadow-[0_12px_35px_rgba(38,51,45,0.04)]
+        transition-all duration-300
+        hover:border-[#244B3D]/25
+        hover:shadow-[0_18px_45px_rgba(38,51,45,0.09)]
         sm:p-8
       "
     >
+      {/* Subtle decorative accent */}
+      <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#78947B]/10 blur-3xl transition-opacity duration-300 group-hover:opacity-100" />
+
       {/* Header */}
-      <div className="flex items-start justify-between gap-6">
+      <div className="relative flex items-start justify-between gap-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#818980]">
             {String(index + 2).padStart(2, "0")}
           </p>
 
-          <p className="mt-5 text-sm font-medium text-violet-300">
+          <p className="mt-5 text-sm font-semibold text-[#527765]">
             {project.subtitle}
           </p>
 
-          <h3 className="mt-2 text-2xl font-bold tracking-tight text-white">
+          <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#26332D]">
             {project.title}
           </h3>
         </div>
 
         <span
           className="
-            flex
-            h-11
-            w-11
-            shrink-0
-            items-center
-            justify-center
-            rounded-xl
-            border
-            border-white/[0.08]
-            bg-white/[0.03]
-            text-xs
-            font-semibold
-            text-slate-500
-            transition
-            duration-300
-            group-hover:border-violet-400/30
-            group-hover:text-violet-300
+            flex h-11 w-11 shrink-0 items-center justify-center
+            rounded-xl border border-[#244B3D]/10
+            bg-[#EAECE5] text-xs font-bold text-[#244B3D]
+            transition-all duration-300
+            group-hover:border-[#244B3D]/25
+            group-hover:bg-[#244B3D]
+            group-hover:text-white
           "
         >
           {isClientProject ? "01" : isPortfolioProject ? "02" : "03"}
         </span>
       </div>
 
-      {/* Client note */}
+      {/* Client project note */}
       {isClientProject && (
-        <div className="mt-6 rounded-xl border border-amber-400/10 bg-amber-400/[0.03] px-4 py-3">
-          <p className="text-xs leading-5 text-amber-200/70">
+        <div className="mt-6 rounded-xl border border-[#C18A62]/25 bg-[#C18A62]/10 px-4 py-3">
+          <p className="text-xs leading-5 text-[#956744]">
             Client project contribution completed during internship.
             Project visuals are intentionally not displayed.
           </p>
@@ -88,24 +72,24 @@ const ProjectCard = ({ project, index = 0 }) => {
       )}
 
       {/* Description */}
-      <p className="mt-6 text-sm leading-7 text-slate-400">
+      <p className="relative mt-6 text-sm leading-7 text-[#59645D]">
         {project.description}
       </p>
 
       {/* Highlights */}
       {project.responsibilities?.length > 0 && (
         <div className="mt-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#818980]">
             Highlights
           </p>
 
-          <div className="mt-4 space-y-2.5">
+          <div className="mt-4 space-y-3">
             {project.responsibilities.slice(0, 5).map((item) => (
               <div
                 key={item}
-                className="flex items-start gap-3 text-sm text-slate-400"
+                className="flex items-start gap-3 text-sm leading-6 text-[#59645D]"
               >
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#527765]" />
                 <span>{item}</span>
               </div>
             ))}
@@ -120,15 +104,12 @@ const ProjectCard = ({ project, index = 0 }) => {
             <span
               key={tech}
               className="
-                rounded-lg
-                border
-                border-white/[0.08]
-                bg-white/[0.025]
-                px-2.5
-                py-1.5
-                text-xs
-                font-medium
-                text-slate-400
+                rounded-lg border border-[#244B3D]/10
+                bg-[#EAECE5] px-2.5 py-1.5
+                text-xs font-medium text-[#244B3D]
+                transition-colors duration-200
+                hover:border-[#244B3D]/25
+                hover:bg-[#DDE4DA]
               "
             >
               {tech}
@@ -138,39 +119,28 @@ const ProjectCard = ({ project, index = 0 }) => {
       )}
 
       {/* Actions */}
-      <div className="mt-8 flex flex-wrap gap-3 border-t border-white/[0.07] pt-6">
+      <div className="mt-8 flex flex-wrap gap-3 border-t border-[#26332D]/10 pt-6">
         {project.github && (
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`View ${project.title} source code on GitHub`}
             className="
-              inline-flex
-              items-center
-              gap-2
-              rounded-lg
-              border
-              border-white/[0.1]
-              bg-white/[0.025]
-              px-4
-              py-2.5
-              text-xs
-              font-semibold
-              text-slate-300
-              transition
-              hover:border-violet-400/30
-              hover:text-white
+              inline-flex items-center gap-2
+              rounded-lg border border-[#244B3D]/15
+              bg-white px-4 py-2.5
+              text-xs font-semibold text-[#244B3D]
+              transition-all duration-300
+              hover:-translate-y-0.5
+              hover:border-[#244B3D]/30
+              hover:bg-[#EAECE5]
             "
           >
-            <FaGithub />
+            <FaGithub className="text-sm" />
             GitHub
           </a>
         )}
-
-        
-
-        
-        
       </div>
     </motion.article>
   );

@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { HiArrowUpRight } from "react-icons/hi2";
 
@@ -15,37 +16,22 @@ const SkillCard = ({ skill, index = 0 }) => {
       }}
       whileHover={{ y: -5 }}
       className="
-        group
-        relative
-        overflow-hidden
-        rounded-2xl
-        border
-        border-white/[0.08]
-        bg-white/[0.025]
-        p-6
-        backdrop-blur-sm
-        transition-all
-        duration-300
-        hover:border-violet-400/30
-        hover:bg-white/[0.04]
-        hover:shadow-[0_18px_50px_rgba(0,0,0,0.2)]
+        group relative overflow-hidden rounded-2xl
+        border border-[#26332D]/10
+        bg-white p-6
+        shadow-[0_10px_30px_rgba(38,51,45,0.04)]
+        transition-all duration-300
+        hover:border-[#244B3D]/25
+        hover:shadow-[0_18px_40px_rgba(38,51,45,0.09)]
       "
     >
       {/* Hover glow */}
       <div
         className="
-          pointer-events-none
-          absolute
-          -right-16
-          -top-16
-          h-32
-          w-32
-          rounded-full
-          bg-violet-500/[0.08]
-          blur-[55px]
-          opacity-0
-          transition
-          duration-500
+          pointer-events-none absolute -right-16 -top-16
+          h-32 w-32 rounded-full
+          bg-[#78947B]/15 blur-[55px]
+          opacity-0 transition duration-500
           group-hover:opacity-100
         "
       />
@@ -55,45 +41,36 @@ const SkillCard = ({ skill, index = 0 }) => {
         <div className="flex items-start justify-between">
           <div
             className="
-              flex
-              h-11
-              w-11
-              items-center
-              justify-center
-              rounded-xl
-              border
-              border-white/[0.08]
-              bg-white/[0.04]
-              text-violet-300
-              transition-all
-              duration-300
-              group-hover:border-violet-400/30
-              group-hover:bg-violet-500/10
+              flex h-11 w-11 items-center justify-center
+              rounded-xl border border-[#244B3D]/10
+              bg-[#EAECE5] text-[#244B3D]
+              transition-all duration-300
+              group-hover:border-[#244B3D]/25
+              group-hover:bg-[#244B3D]
+              group-hover:text-white
             "
           >
-            <Icon className="text-xl" />
+            {Icon && <Icon className="text-xl" />}
           </div>
 
           <HiArrowUpRight
             className="
-              text-lg
-              text-slate-600
-              transition-all
-              duration-300
+              text-lg text-[#A1A99F]
+              transition-all duration-300
               group-hover:-translate-y-1
               group-hover:translate-x-1
-              group-hover:text-violet-300
+              group-hover:text-[#244B3D]
             "
           />
         </div>
 
         {/* Title */}
-        <h3 className="mt-6 text-xl font-semibold tracking-tight text-white">
+        <h3 className="mt-6 text-xl font-semibold tracking-tight text-[#26332D]">
           {skill.name}
         </h3>
 
         {/* Description */}
-        <p className="mt-3 text-sm leading-6 text-slate-500">
+        <p className="mt-3 text-sm leading-6 text-[#59645D]">
           {skill.description}
         </p>
 
@@ -104,18 +81,11 @@ const SkillCard = ({ skill, index = 0 }) => {
               <span
                 key={tag}
                 className="
-                  rounded-md
-                  border
-                  border-white/[0.07]
-                  bg-white/[0.025]
-                  px-2.5
-                  py-1.5
-                  text-xs
-                  font-medium
-                  text-slate-400
-                  transition
-                  duration-300
-                  group-hover:border-white/[0.1]
+                  rounded-md border border-[#244B3D]/10
+                  bg-[#EAECE5] px-2.5 py-1.5
+                  text-xs font-medium text-[#527765]
+                  transition-all duration-300
+                  group-hover:border-[#244B3D]/20
                 "
               >
                 {tag}
@@ -123,6 +93,14 @@ const SkillCard = ({ skill, index = 0 }) => {
             ))}
           </div>
         )}
+
+        {/* Bottom accent */}
+        <div className="
+          mt-6 h-0.5 w-10 rounded-full
+          bg-gradient-to-r from-[#244B3D] to-[#C18A62]
+          transition-all duration-300
+          group-hover:w-16
+        " />
       </div>
     </motion.div>
   );

@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import {
@@ -14,89 +15,85 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[88vh] overflow-hidden bg-[#08090d] pt-24 lg:pt-20"
+      className="relative min-h-[88vh] overflow-hidden bg-[#F7F6F2] pt-24 lg:pt-20"
     >
-      {/* ================= BACKGROUND ================= */}
+      {/* Background */}
+      <div className="pointer-events-none absolute left-[10%] top-10 h-[320px] w-[320px] rounded-full bg-[#78947B]/[0.12] blur-[120px]" />
 
-      <div className="pointer-events-none absolute left-[10%] top-10 h-[320px] w-[320px] rounded-full bg-violet-500/[0.08] blur-[120px]" />
+      <div className="pointer-events-none absolute right-[8%] top-[28%] h-[280px] w-[280px] rounded-full bg-[#C18A62]/[0.10] blur-[110px]" />
 
-      <div className="pointer-events-none absolute right-[8%] top-[28%] h-[280px] w-[280px] rounded-full bg-cyan-400/[0.06] blur-[110px]" />
+      <div className="pointer-events-none absolute bottom-[-120px] left-1/2 h-[300px] w-[500px] -translate-x-1/2 rounded-full bg-[#244B3D]/[0.06] blur-[120px]" />
 
-      <div className="pointer-events-none absolute bottom-[-120px] left-1/2 h-[300px] w-[500px] -translate-x-1/2 rounded-full bg-violet-500/[0.04] blur-[120px]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-px bg-[#26332D]/[0.04] lg:block" />
 
-      {/* subtle vertical divider */}
-      <div className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-px bg-white/[0.025] lg:block" />
-
-      {/* ================= CONTENT ================= */}
-
+      {/* Main Content */}
       <div className="relative mx-auto flex min-h-[88vh] max-w-6xl items-center px-6 lg:px-8">
         <div className="grid w-full items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
 
-          {/* ================= LEFT ================= */}
-
+          {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.75, ease: "easeOut" }}
             className="max-w-2xl"
           >
-            {/* small label */}
+            {/* Small Label */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.45 }}
               className="mb-6 flex items-center gap-3"
             >
-              <span className="h-px w-10 bg-gradient-to-r from-violet-400 to-cyan-400" />
+              <span className="h-px w-10 bg-gradient-to-r from-[#244B3D] to-[#C18A62]" />
 
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-500">
-                Full Stack Web Developer 
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#527765]">
+                Full Stack Web Developer
               </span>
             </motion.div>
 
-            {/* availability */}
+            {/* Availability */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18, duration: 0.45 }}
-              className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-4 py-2 backdrop-blur-md"
+              className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-[#244B3D]/10 bg-white/75 px-4 py-2 shadow-sm backdrop-blur-md"
             >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-600" />
 
-              <span className="text-xs font-medium text-slate-300 sm:text-sm">
+              <span className="text-xs font-medium text-[#59645D] sm:text-sm">
                 Open to Full Stack Opportunities
               </span>
             </motion.div>
 
-            {/* headline */}
+            {/* Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.55 }}
-              className="text-5xl font-black leading-[0.96] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl"
+              className="text-5xl font-black leading-[0.96] tracking-[-0.04em] text-[#26332D] sm:text-6xl lg:text-7xl"
             >
               Building digital
-              <span className="block bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+
+              <span className="block bg-gradient-to-r from-[#26332D] via-[#527765] to-[#78947B] bg-clip-text text-transparent">
                 experiences.
               </span>
             </motion.h1>
 
-            {/* name / identity */}
+            {/* Name */}
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.45 }}
-              className="mt-6 text-lg font-medium text-slate-300 sm:text-xl"
+              className="mt-6 text-lg font-medium text-[#59645D] sm:text-xl"
             >
               I'm{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-violet-400 to-pink-400 bg-clip-text font-semibold text-transparent">
+              <span className="bg-gradient-to-r from-[#244B3D] via-[#527765] to-[#C18A62] bg-clip-text font-bold text-transparent">
                 Tanmay Kamtekar
-              </span>
-              .
+              </span>.
             </motion.p>
 
-            {/* typing role */}
-            <div className="mt-4 min-h-[34px] text-xl font-semibold text-slate-200 sm:text-2xl">
+            {/* Typing Role */}
+            <div className="mt-4 min-h-[34px] text-xl font-semibold text-[#35483D] sm:text-2xl">
               <TypeAnimation
                 sequence={[
                   "Full Stack Developer",
@@ -111,19 +108,19 @@ const Hero = () => {
               />
             </div>
 
-            {/* description */}
+            {/* Description */}
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45, duration: 0.5 }}
-              className="mt-6 max-w-xl text-base leading-7 text-slate-400 sm:text-[17px]"
+              className="mt-6 max-w-xl text-base leading-7 text-[#59645D] sm:text-[17px]"
             >
               I build modern web applications with React, Node.js, Express,
               and MongoDB, focusing on clean interfaces, practical
               functionality, and scalable solutions.
             </motion.p>
 
-            {/* CTA */}
+            {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -135,28 +132,7 @@ const Hero = () => {
                 smooth
                 duration={600}
                 offset={-80}
-                className="
-                  inline-flex
-                  w-full
-                  cursor-pointer
-                  items-center
-                  justify-center
-                  gap-2
-                  rounded-xl
-                  bg-gradient-to-r
-                  from-violet-500
-                  to-cyan-400
-                  px-6
-                  py-3.5
-                  font-semibold
-                  text-white
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:shadow-[0_12px_35px_rgba(139,92,246,0.28)]
-                  active:scale-95
-                  sm:w-[185px]
-                "
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#244B3D] px-6 py-3.5 font-semibold text-white shadow-lg shadow-[#244B3D]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#193B30] hover:shadow-[0_12px_35px_rgba(36,75,61,0.22)] active:scale-95 sm:w-[185px]"
               >
                 View My Work
                 <HiArrowUpRight className="text-lg" />
@@ -165,66 +141,26 @@ const Hero = () => {
               <a
                 href="/TanmayKamtekarresume.pdf"
                 download="Tanmay_Kamtekar_Resume.pdf"
-                className="
-                  inline-flex
-                  w-full
-                  items-center
-                  justify-center
-                  gap-2
-                  rounded-xl
-                  border
-                  border-white/[0.1]
-                  bg-white/[0.03]
-                  px-6
-                  py-3.5
-                  font-semibold
-                  text-white
-                  backdrop-blur-md
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:border-violet-400/40
-                  hover:bg-white/[0.06]
-                  hover:shadow-[0_12px_30px_rgba(0,0,0,0.2)]
-                  active:scale-95
-                  sm:w-[185px]
-                "
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#244B3D]/15 bg-white px-6 py-3.5 font-semibold text-[#26332D] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#244B3D]/30 hover:bg-[#EAECE5] hover:shadow-lg active:scale-95 sm:w-[185px]"
               >
                 <FaDownload />
                 Download Resume
               </a>
             </motion.div>
 
-            {/* social row */}
+            {/* Social Links */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7, duration: 0.5 }}
-              className="mt-7 flex items-center gap-3"
+              className="mt-7 flex flex-wrap items-center gap-4"
             >
               <a
                 href="https://github.com/TanmayVKamtekar"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="
-                  flex
-                  h-10
-                  w-10
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-white/[0.08]
-                  bg-white/[0.025]
-                  text-slate-400
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:border-violet-400/40
-                  hover:bg-violet-500/10
-                  hover:text-white
-                "
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-[#26332D]/15 bg-white text-xl text-black shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#244B3D]/30 hover:bg-[#EAECE5] hover:text-[#244B3D]"
               >
                 <FaGithub />
               </a>
@@ -234,36 +170,18 @@ const Hero = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="
-                  flex
-                  h-10
-                  w-10
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-white/[0.08]
-                  bg-white/[0.025]
-                  text-slate-400
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:border-cyan-400/40
-                  hover:bg-cyan-400/10
-                  hover:text-white
-                "
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-[#26332D]/15 bg-white text-xl text-black shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#244B3D]/30 hover:bg-[#EAECE5] hover:text-[#244B3D]"
               >
                 <FaLinkedin />
               </a>
 
-              <span className="ml-2 text-xs text-slate-600">
+              <span className="ml-2 text-sm font-semibold text-black">
                 Based in Mumbai, India
               </span>
             </motion.div>
           </motion.div>
 
-          {/* ================= RIGHT ================= */}
-
+          {/* Right Content — Profile */}
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -272,10 +190,10 @@ const Hero = () => {
           >
             <div className="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[390px] sm:w-[390px]">
 
-              {/* ambient glow */}
-              <div className="absolute h-[240px] w-[240px] rounded-full bg-gradient-to-br from-violet-500/15 via-transparent to-cyan-400/15 blur-[80px]" />
+              {/* Ambient Glow */}
+              <div className="absolute h-[240px] w-[240px] rounded-full bg-gradient-to-br from-[#78947B]/25 via-transparent to-[#C18A62]/20 blur-[80px]" />
 
-              {/* subtle orbit */}
+              {/* Primary Orbit */}
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{
@@ -283,21 +201,12 @@ const Hero = () => {
                   repeat: Infinity,
                   ease: "linear",
                 }}
-                className="
-                  absolute
-                  h-[300px]
-                  w-[300px]
-                  rounded-full
-                  border
-                  border-white/[0.07]
-                  sm:h-[350px]
-                  sm:w-[350px]
-                "
+                className="absolute h-[300px] w-[300px] rounded-full border border-[#244B3D]/10 sm:h-[350px] sm:w-[350px]"
               >
-                <span className="absolute -right-1 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.9)]" />
+                <span className="absolute -right-1 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#527765] shadow-[0_0_14px_rgba(82,119,101,0.5)]" />
               </motion.div>
 
-              {/* secondary orbit */}
+              {/* Secondary Orbit */}
               <motion.div
                 animate={{ rotate: -360 }}
                 transition={{
@@ -305,35 +214,13 @@ const Hero = () => {
                   repeat: Infinity,
                   ease: "linear",
                 }}
-                className="
-                  absolute
-                  h-[275px]
-                  w-[275px]
-                  rounded-full
-                  border
-                  border-violet-400/[0.12]
-                  sm:h-[320px]
-                  sm:w-[320px]
-                "
+                className="absolute h-[275px] w-[275px] rounded-full border border-[#C18A62]/20 sm:h-[320px] sm:w-[320px]"
               >
-                <span className="absolute -left-1 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-violet-400 shadow-[0_0_12px_rgba(167,139,250,0.8)]" />
+                <span className="absolute -left-1 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-[#C18A62] shadow-[0_0_12px_rgba(193,138,98,0.5)]" />
               </motion.div>
 
-              {/* profile card */}
-              <div
-                className="
-                  relative
-                  z-10
-                  rounded-[2rem]
-                  border
-                  border-white/[0.1]
-                  bg-white/[0.035]
-                  p-3
-                  shadow-[0_25px_80px_rgba(0,0,0,0.42)]
-                  backdrop-blur-xl
-                  sm:p-4
-                "
-              >
+              {/* Profile Card */}
+              <div className="relative z-10 rounded-[2rem] border border-[#26332D]/10 bg-white/80 p-3 shadow-[0_25px_80px_rgba(38,51,45,0.15)] backdrop-blur-xl sm:p-4">
                 <motion.img
                   src={profile}
                   alt="Tanmay Kamtekar"
@@ -343,23 +230,14 @@ const Hero = () => {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="
-                    h-[235px]
-                    w-[235px]
-                    rounded-[1.5rem]
-                    border
-                    border-white/[0.08]
-                    object-cover
-                    sm:h-[275px]
-                    sm:w-[275px]
-                  "
+                  className="h-[235px] w-[235px] rounded-[1.5rem] border border-[#26332D]/10 object-cover sm:h-[275px] sm:w-[275px]"
                 />
 
-                {/* image overlay */}
-                <div className="pointer-events-none absolute inset-3 rounded-[1.5rem] bg-gradient-to-t from-black/20 via-transparent to-white/[0.04] sm:inset-4" />
+                {/* Image Overlay */}
+                <div className="pointer-events-none absolute inset-3 rounded-[1.5rem] bg-gradient-to-t from-black/15 via-transparent to-white/[0.08] sm:inset-4" />
               </div>
 
-              {/* floating info */}
+              {/* Floating Info */}
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{
@@ -378,28 +256,13 @@ const Hero = () => {
                     ease: "easeInOut",
                   },
                 }}
-                className="
-                  absolute
-                  bottom-1
-                  left-0
-                  z-20
-                  rounded-xl
-                  border
-                  border-white/[0.08]
-                  bg-[#11141b]/90
-                  px-3.5
-                  py-2.5
-                  shadow-2xl
-                  backdrop-blur-xl
-                  sm:bottom-4
-                  sm:left-2
-                "
+                className="absolute bottom-1 left-0 z-20 rounded-xl border border-[#26332D]/10 bg-white/95 px-3.5 py-2.5 shadow-[0_12px_35px_rgba(38,51,45,0.12)] backdrop-blur-xl sm:bottom-4 sm:left-2"
               >
-                <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-slate-500">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#818980]">
                   Currently
                 </p>
 
-                <p className="mt-1 text-xs font-semibold text-white sm:text-sm">
+                <p className="mt-1 text-xs font-bold text-[#26332D] sm:text-sm">
                   Building MERN Applications
                 </p>
               </motion.div>
@@ -408,8 +271,8 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* bottom transition */}
-      <div className="pointer-events-none absolute bottom-0 left-0 h-20 w-full bg-gradient-to-t from-[#08090d] to-transparent" />
+      {/* Bottom Transition */}
+      <div className="pointer-events-none absolute bottom-0 left-0 h-20 w-full bg-gradient-to-t from-[#F7F6F2] to-transparent" />
     </section>
   );
 };
