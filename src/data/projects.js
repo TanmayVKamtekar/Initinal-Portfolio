@@ -104,7 +104,7 @@ export const projects = [
     ],
     technologies: ["WordPress", "Elementor", "JavaScript", "CSS", "Git"],
     github: null,
-    live: "https://printedsportsballs.co.uk",
+    
   },
   
 ];
