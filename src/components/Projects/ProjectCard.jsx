@@ -1,10 +1,9 @@
 
 import { motion } from "framer-motion";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
 const ProjectCard = ({ project, index = 0 }) => {
   const isClientProject = project.title === "Printed Sports Balls";
-  const isPortfolioProject = project.title === "Developer Portfolio";
 
   return (
     <motion.article
@@ -27,7 +26,6 @@ const ProjectCard = ({ project, index = 0 }) => {
         sm:p-8
       "
     >
-      {/* Subtle decorative accent */}
       <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#78947B]/10 blur-3xl transition-opacity duration-300 group-hover:opacity-100" />
 
       {/* Header */}
@@ -57,7 +55,7 @@ const ProjectCard = ({ project, index = 0 }) => {
             group-hover:text-white
           "
         >
-          {isClientProject ? "01" : isPortfolioProject ? "02" : "03"}
+          {String(index + 2).padStart(2, "0")}
         </span>
       </div>
 
@@ -139,6 +137,25 @@ const ProjectCard = ({ project, index = 0 }) => {
           >
             <FaGithub className="text-sm" />
             GitHub
+          </a>
+        )}
+
+        {project.live && (
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit ${project.title} live website`}
+            className="
+              inline-flex items-center gap-2
+              rounded-lg bg-[#244B3D] px-4 py-2.5
+              text-xs font-semibold text-white
+              transition-all duration-300
+              hover:-translate-y-0.5 hover:bg-[#193B30]
+            "
+          >
+            <FaExternalLinkAlt className="text-xs" />
+            Live Website
           </a>
         )}
       </div>

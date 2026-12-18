@@ -1,3 +1,4 @@
+
 import auctionImg from "../assets/projects/auction.png";
 import portfolioImg from "../assets/projects/portfolio.png";
 
@@ -5,9 +6,7 @@ export const featuredProject = {
   id: 1,
   title: "Auction Centrall",
   subtitle: "Real-Time MERN Application",
-
   image: auctionImg,
-
   featured: true,
 
   description:
@@ -36,16 +35,51 @@ export const featuredProject = {
   ],
 
   github: null,
-
   live: "https://auction-centrall.netlify.app/",
 };
 
 export const projects = [
   {
     id: 2,
+    title: "RecallVision",
+    subtitle: "AI-Powered Image Storage & Smart Search",
 
+    image: null,
+
+    description:
+      "A full-stack image management platform that allows users to upload, organize and search images. Integrated AI models for image embeddings, automatic caption generation and object detection using a dedicated Python AI service.",
+
+    responsibilities: [
+      "Image Upload & Cloud Storage",
+      "AI Image Embeddings with OpenCLIP",
+      "Automatic Image Captioning with BLIP",
+      "Object Detection using YOLO11n",
+      "REST API Development",
+      "Python FastAPI Integration",
+    ],
+
+    technologies: [
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB Atlas",
+      "Cloudinary",
+      "Python",
+      "FastAPI",
+      "OpenCLIP",
+      "BLIP",
+      "YOLO11n",
+    ],
+
+    github: null,
+
+    live: null,
+  },
+
+  {
+    id: 3,
     title: "Printed Sports Balls",
-
     subtitle: "Client Contribution • Internship",
 
     image: null,
@@ -72,15 +106,12 @@ export const projects = [
     ],
 
     github: null,
-
     live: "https://printedsportsballs.co.uk",
   },
 
   {
-    id: 3,
-
+    id: 4,
     title: "Developer Portfolio",
-
     subtitle: "Personal Project",
 
     image: portfolioImg,
@@ -105,7 +136,6 @@ export const projects = [
     ],
 
     github: "https://github.com/TanmayVKamtekar/Initinal-Portfolio",
-
     live: "https://my-portfolio-tvk-one.vercel.app/",
   },
 ];
