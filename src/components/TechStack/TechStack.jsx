@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import {
   FaReact,
@@ -8,6 +7,9 @@ import {
   FaGithub,
   FaGitAlt,
   FaWordpress,
+  FaPython,
+  FaBrain,
+  FaEye,
 } from "react-icons/fa";
 
 import {
@@ -22,6 +24,9 @@ import {
   SiPostman,
   SiRender,
   SiElementor,
+  SiFastapi,
+  SiPytorch,
+  SiHuggingface,
 } from "react-icons/si";
 
 const categories = [
@@ -39,33 +44,46 @@ const categories = [
   },
   {
     number: "02",
-    title: "Backend",
-    description: "APIs, authentication and real-time functionality.",
+    title: "Backend & APIs",
+    description: "Server-side development, APIs, authentication and real-time features.",
     skills: [
       { name: "Node.js", icon: FaNodeJs },
       { name: "Express.js", icon: SiExpress },
+      { name: "Python", icon: FaPython },
+      { name: "FastAPI", icon: SiFastapi },
       { name: "Socket.IO", icon: SiSocketdotio },
       { name: "JWT", icon: SiJsonwebtokens },
     ],
   },
   {
     number: "03",
-    title: "Database",
-    description: "Working with relational and NoSQL data stores.",
+    title: "AI & Computer Vision",
+    description: "Pretrained models for image understanding and semantic representations.",
     skills: [
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "MySQL", icon: SiMysql },
+      { name: "OpenCLIP", icon: FaBrain },
+      { name: "BLIP", icon: SiHuggingface },
+      { name: "YOLO11n", icon: FaEye },
+      { name: "PyTorch", icon: SiPytorch },
     ],
   },
   {
     number: "04",
+    title: "Database & Storage",
+    description: "Managing relational data, NoSQL records and cloud-based media.",
+    skills: [
+      { name: "MongoDB Atlas", icon: SiMongodb },
+      { name: "MySQL", icon: SiMysql },
+      { name: "Cloudinary", icon: SiCloudinary },
+    ],
+  },
+  {
+    number: "05",
     title: "Tools & CMS",
-    description: "Development, deployment and content management.",
+    description: "Development workflows, API testing, deployment and content management.",
     skills: [
       { name: "Git", icon: FaGitAlt },
       { name: "GitHub", icon: FaGithub },
       { name: "Postman", icon: SiPostman },
-      { name: "Cloudinary", icon: SiCloudinary },
       { name: "WordPress", icon: FaWordpress },
       { name: "Elementor", icon: SiElementor },
       { name: "Render", icon: SiRender },
@@ -79,13 +97,10 @@ const TechStack = () => {
       id="tech-stack"
       className="relative overflow-hidden bg-[#F7F6F2] py-24 sm:py-28"
     >
-      {/* Background accents */}
       <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#78947B]/10 blur-[130px]" />
-
       <div className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-[#C18A62]/10 blur-[130px]" />
 
       <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -95,7 +110,6 @@ const TechStack = () => {
         >
           <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-10 bg-gradient-to-r from-[#244B3D] to-[#C18A62]" />
-
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#527765]">
               Technologies
             </span>
@@ -106,13 +120,12 @@ const TechStack = () => {
           </h2>
 
           <p className="mt-5 max-w-2xl text-base leading-7 text-[#59645D] sm:text-lg">
-            A focused set of tools I use to build full-stack applications,
-            responsive interfaces, real-time features and production-ready
+            A growing toolkit for building full-stack applications, integrating
+            AI-powered image processing, managing data and creating responsive
             web experiences.
           </p>
         </motion.div>
 
-        {/* Technology rows */}
         <div className="mt-14 divide-y divide-[#26332D]/10 border-y border-[#26332D]/10">
           {categories.map((category, index) => (
             <motion.div
@@ -120,29 +133,22 @@ const TechStack = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{
-                duration: 0.55,
-                delay: index * 0.07,
-              }}
+              transition={{ duration: 0.55, delay: index * 0.07 }}
               className="grid gap-7 py-9 lg:grid-cols-[110px_200px_1fr] lg:items-start"
             >
-              {/* Number */}
               <span className="text-xs font-semibold tracking-[0.22em] text-[#A1A99F]">
                 {category.number}
               </span>
 
-              {/* Category */}
               <div>
                 <h3 className="text-lg font-semibold text-[#26332D]">
                   {category.title}
                 </h3>
-
                 <p className="mt-2 text-sm leading-6 text-[#818980]">
                   {category.description}
                 </p>
               </div>
 
-              {/* Skills */}
               <div className="flex flex-wrap gap-2.5">
                 {category.skills.map((skill) => {
                   const Icon = skill.icon;
@@ -157,15 +163,13 @@ const TechStack = () => {
                         rounded-lg border border-[#26332D]/10
                         bg-white px-3.5 py-2.5
                         text-sm font-medium text-[#59645D]
-                        shadow-sm
-                        transition-all duration-300
+                        shadow-sm transition-all duration-300
                         hover:border-[#244B3D]/25
                         hover:bg-[#EAECE5]
                         hover:text-[#244B3D]
                       "
                     >
                       <Icon className="text-base text-[#818980] transition-colors duration-300 group-hover:text-[#244B3D]" />
-
                       <span>{skill.name}</span>
                     </motion.div>
                   );
@@ -175,7 +179,6 @@ const TechStack = () => {
           ))}
         </div>
 
-        {/* Footer note */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -184,12 +187,10 @@ const TechStack = () => {
           className="mt-8 flex items-center gap-3 text-sm text-[#818980]"
         >
           <span className="h-2 w-2 rounded-full bg-[#527765]" />
-
           <p>
             Continuously learning and expanding my{" "}
             <span className="font-medium text-[#244B3D]">tech stack.</span>
           </p>
-
           <span className="text-[#C18A62]">✦</span>
         </motion.div>
       </div>
